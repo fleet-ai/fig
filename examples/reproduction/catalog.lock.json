@@ -1,0 +1,10 @@
+{
+  "version": "fig-catalog-lock-1",
+  "files": {
+    "catalog_expansion/catalog.json": "b7f05a33123ce533413e60b8ebecf6fd2d37dace23ca7515a0300ece1343acbb",
+    "claims_engine.py": "3b69ea1a6351d67d1acb2c4cd69ab0726bfa918c20b53051d0e6934c37c74c74",
+    "originals/fixture_claims/catalog_record.json": "51f0b87283c7a7f49a3a2c92f215d4c6dba027b4ff6534151d6b0a851fe7eab0",
+    "originals/fixture_claims/rules.md": "59eebd70fed6321e29d933b6da06af2a1c7e42573962bffd10706662aa790c3e"
+  },
+  "tree_hash": "429a6318994fb325f8d3ecb99f382d0ec2359e8bfa5f180a28e415ad934acd17"
+}

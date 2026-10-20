@@ -1,0 +1,20 @@
+{
+  "version": "fig-reproduction-1",
+  "games": "catalog",
+  "catalog_lock": "catalog.lock.json",
+  "behavior_file": "behavior.txt",
+  "selection_policy": "all_relevant",
+  "minimum_confidence": 0.8,
+  "models": {
+    "design": "gpt-5.6",
+    "mutation": "gpt-5.6",
+    "evaluator": "gpt-5.6"
+  },
+  "budgets": {
+    "mutation_steps": 60,
+    "mutation_tokens": 200000,
+    "mutation_output_tokens": 6000,
+    "mutation_seconds": 3600,
+    "evaluator_attempts": 3
+  }
+}

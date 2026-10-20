@@ -1,0 +1,23 @@
+# Environments and local credentials
+.venv/
+.venv-*/
+.spatial-deps/
+.env
+.env.*
+!.env.example
+
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Generated experiments and local viewers
+/runs/
+/viewer/
+.DS_Store

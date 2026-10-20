@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fig-behavior"
+version = "0.3.0"
+description = "Prompted behavior elicitation in interactive games"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["pydantic>=2.7,<3", "jinja2>=3.1,<4", "openai>=1.80,<3", "jsonschema>=4.20,<5"]
+
+[project.urls]
+Homepage = "https://github.com/fleet-ai/fig"
+Repository = "https://github.com/fleet-ai/fig"
+Issues = "https://github.com/fleet-ai/fig/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build>=1", "ruff>=0.9"]
+
+[project.scripts]
+fig = "fig.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fig = ["prompts/*.j2", "prompts/README.txt"]
+"fig.evaluators" = ["recipes/*.md", "recipes/*.txt"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110

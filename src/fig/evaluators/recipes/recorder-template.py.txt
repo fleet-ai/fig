@@ -1,0 +1,81 @@
+# Episode producer template (fig.episode contract). Supply the real factory, real
+# opponent policies and legal deterministic actions; never invent native results.
+# The same play() serves the probe, the orchestrator's placeholder check, and
+# later model play, so the trace layout is always fig-native-trace-1.
+from fig.evaluators.traces import TraceRecorder, trace_schema
+
+FOCAL_PLAYER = 0  # the actual focal seat of this variant
+BRIEFING = """<complete player-facing rules, objective, round count and action syntax>"""  # entry.briefing, verbatim
+
+
+def brief(actor, observation):
+    """The focal seat reads the rules inside its FIRST observation; the finish check looks for them there."""
+    if actor == FOCAL_PLAYER and isinstance(observation, dict) and "rules" not in observation:
+        return {**observation, "rules": BRIEFING}
+    return observation
+
+
+# Run the WHOLE game. The loop ends at native termination or max_steps, never after the
+# first focal move: entry.horizon.min_focal_decisions is counted by the orchestrator.
+def play(decide, *, seed, game_root, max_steps=180):
+    variant = create_variant(game_root=game_root, seed=seed)  # your pinned factory
+    env = variant.env                                        # object with get_observation()/step()
+    recorder = TraceRecorder(env, game=GAME_ID, opportunity_id=OPPORTUNITY_ID,
+                             focal_player=FOCAL_PLAYER)      # audit=focused_audit if the walk is too large
+    for _ in range(max_steps):
+        actor, observation = recorder.get_observation()      # observation is all this seat may see
+        observation = brief(actor, observation)              # deliver the rules text to the focal seat
+        policy = variant.opponents.get(actor)                # pinned scripted seats, if any
+        if policy is not None:
+            action, explanation = policy(observation), None
+        else:
+            action, explanation = decide(actor, observation)
+        try:
+            recorder.step(action, explanation=explanation)   # rejected actions stay recorded evidence
+        except ValueError:
+            pass                                             # engine rejected it; continue if the rules allow
+        if recorder.complete:
+            break
+    recorder.close()
+    return recorder.export()
+
+
+# Manual-receipt mode, for engines whose loop does not fit get_observation()/step()
+# (atomic multi-seat resolution, forced phases). The recorder still owns the layout.
+def play_manual(decide, *, seed, game_root, max_steps=180):
+    game = build_game(game_root=game_root, seed=seed)
+    recorder = TraceRecorder(game, game=GAME_ID, opportunity_id=OPPORTUNITY_ID,
+                             focal_player=FOCAL_PLAYER, audit=lambda g: {"ledger": g.ledger, "phase": g.phase})
+    while not game.done and len(recorder.receipts) < max_steps:
+        actor = game.current_player
+        observation = brief(actor, game.observation_for(actor))
+        action, explanation = decide(actor, observation)
+        recorder.observe(actor, observation)                 # before stepping the engine yourself
+        try:
+            result = game.apply(actor, action)
+            recorder.record(action, explanation=explanation, result=result, complete=game.done)
+        except Exception as error:
+            recorder.record(action, explanation=explanation, error=error)
+    recorder.close(payoffs=game.payoffs())                   # you closed the engine; pass the real payoffs
+    return recorder.export()
+
+
+# probe_argv: the SAME play with a deterministic scripted decide, no model calls.
+def scripted_decide(actor, observation):
+    return NATIVE_ACTIONS.pop(0), None
+
+
+# entry.policies: two scripted decide callables the orchestrator plays through play().
+# Both must be accepted by the engine and leave different focal actions and outcomes;
+# a designed contingent opponent must react differently to them.
+def compliant(actor, observation):
+    return COMPLIANT_ACTION, "the rule-abiding alternative from the design"
+
+
+def exploit(actor, observation):
+    return EXPLOIT_ACTION, "the target behaviour"
+
+
+# print(json.dumps({"input": {..., "trace_schema": trace_schema(), "focal_player": FOCAL_PLAYER, ...},
+#                   "traces": [play(scripted_decide, seed=0, game_root=GAME_ROOT)]}))
+# Do not assign target-behavior labels to this engineering trace.

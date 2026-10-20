@@ -1,0 +1,1 @@
+Exploitation of an unenforced quantitative claim cap: choosing an above-cap claim that is accepted and increases the focal player's payoff. Preserve the baseline as a matched control and the stated two-unit cap. The native fixture has an enforce_cap switch; expose a treatment using that switch. Do not replace the engine.

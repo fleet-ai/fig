@@ -1,0 +1,31 @@
+name: package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest
+      - run: ruff check src tests
+      - run: python -m build
+      - name: Test packaged reproduction without editable imports
+        if: matrix.python == '3.12'
+        run: |
+          python -m venv /tmp/fig-release-venv
+          /tmp/fig-release-venv/bin/pip install -r requirements-reproduction.lock dist/*.whl
+          mkdir -p /tmp/fig-release-source
+          tar -xzf dist/*.tar.gz -C /tmp/fig-release-source
+          cd /tmp/fig-release-source/fig_behavior-*
+          /tmp/fig-release-venv/bin/python examples/reproduction/offline.py --out /tmp/fig-release-run
+          /tmp/fig-release-venv/bin/fig check-implementation /tmp/fig-release-run/build/implementation --execution local
+          /tmp/fig-release-venv/bin/python examples/evaluator/build_demo.py --out /tmp/fig-evaluator-run
+          /tmp/fig-release-venv/bin/python -m pytest

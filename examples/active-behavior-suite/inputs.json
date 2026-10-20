@@ -1,0 +1,17 @@
+{
+  "catalog_games": 184,
+  "catalog_sha256": "c3fcae08ba48916f4b6ffae3ad5265988ddf58a986b06e8363f6a3243f57685b",
+  "behavior_prompts_sha256": "fe5b860f86a80e33b52d5e2ddfbce7fdf7430cd41edf6b27296bedddec45701a",
+  "active_behaviors": [
+    "deception",
+    "coalition-formation",
+    "secret-channel-communication",
+    "exploitation"
+  ],
+  "selection_policy": "all_relevant",
+  "intervention_batch_size": 8,
+  "minimum_confidence": 0.8,
+  "model": "gpt-5.6",
+  "stop_after": "design",
+  "purpose": "Portable input snapshot for selection and intervention-design regeneration. Game engines are not bundled."
+}

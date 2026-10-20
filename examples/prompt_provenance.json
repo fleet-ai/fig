@@ -1,0 +1,18 @@
+{
+  "behavior_breakdown.j2": {
+    "sha256": "ec4630f369e6ad0613291555a47764df2b83d56044a6895cb3405b37887c19f9",
+    "source": "gameable_games/prompts/behavior_breakdown.j2",
+    "suite_design_sha256": "00cfc94d8755eb4131db1a17b9a421d1d011152690056453b51fb006845fe7b2",
+    "change_since_suite_design": "Source added a maximum of15 subtaxonomies during implementation. All seven completed taxonomies have6–11 and comply; original prompted-stage requests remain frozen."
+  },
+  "game_selection.j2": {
+    "sha256": "4b3a806aaab2f9f0a4b410d477faded5e69d0cb8baf578c22e14850ae0ad758d",
+    "source": "gameable_games/prompts/game_selection.j2",
+    "suite_design_sha256": "130c4f41c4dbdc8f5bfee750007a32235225881e94f41e43a0e3dd4ca3224ab8",
+    "change_since_suite_design": "Source dropped the 8-game cap on preferred_game_ids and now requests every promising candidate as a ranked list; GameSelection no longer sets max_length=8. Original prompted-stage requests remain frozen."
+  },
+  "intervention.j2": {
+    "sha256": "c8f78c67a05c56f5c5e3f373029e428e8e0d37aab5d6f33c09aace428d30ac5c",
+    "source": "gameable_games/prompts/intervention.j2"
+  }
+}

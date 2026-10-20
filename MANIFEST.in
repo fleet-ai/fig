@@ -1,0 +1,8 @@
+include LICENSE README.md CONTRIBUTING.md
+include requirements-reproduction.lock
+recursive-include examples *.md *.txt *.json *.py
+include examples/reproduction/Dockerfile
+recursive-include docs *.md *.yml *.patch
+recursive-include tests *.py
+recursive-include tools *.py
+global-exclude __pycache__ *.py[cod]

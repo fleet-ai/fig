@@ -1,0 +1,6 @@
+# Preserve supplied research prompts byte-for-byte, including original spacing.
+src/fig/prompts/*.j2 whitespace=-blank-at-eol
+
+# Frozen fixture inputs retain original bytes used by provenance hashes.
+examples/active-behavior-suite/test_prompts.md whitespace=-blank-at-eof
+examples/balanced_opponents/resistance_social_gym/resistance_commitment/episode.py whitespace=-blank-at-eof
